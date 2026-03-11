@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday 💙</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky-lt: #d6eef8;
+        --sky-md: #87ceeb;
+        --sky-dk: #4aadd6;
+        --sky-deep: #0f3d58;
+        --accent: #3aade0;
+        --glass: rgba(255, 255, 255, 0.52);
+        --border: rgba(255, 255, 255, 0.82);
+        --shadow: rgba(20, 80, 120, 0.13);
+        --text: #0f3a55;
+        --muted: #3d85a8;
+      }
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        font-family: "Jost", sans-serif;
+        font-weight: 300;
+        color: var(--text);
+        background: #87ceeb;
+      }
+
+      /* BG */
+      #bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background:
+          radial-gradient(
+            ellipse 90% 70% at 15% 5%,
+            #a8ddf2 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 70% 80% at 85% 95%,
+            #78c8e8 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 55% 55% at 55% 45%,
+            #b8e8f8 0%,
+            transparent 50%
+          ),
+          linear-gradient(175deg, #9dd8f0 0%, #87ceeb 50%, #75c4e5 100%);
+      }
+
+      /* BLOBS */
+      .blob {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(72px);
+        opacity: 0.35;
+        z-index: 1;
+        animation: blobDrift ease-in-out infinite alternate;
+      }
+      @keyframes blobDrift {
+        from {
+          transform: translate(0, 0) scale(1);
+        }
+        to {
+          transform: translate(30px, -25px) scale(1.08);
+        }
+      }
+      .ba {
+        width: 420px;
+        height: 420px;
+        background: #6ec4e8;
+        top: -130px;
+        left: -110px;
+        animation-duration: 13s;
+      }
+      .bb {
+        width: 300px;
+        height: 300px;
+        background: #5ab8e0;
+        bottom: -90px;
+        right: -70px;
+        animation-duration: 17s;
+      }
+      .bc {
+        width: 200px;
+        height: 200px;
+        background: #9dd8f2;
+        top: 38%;
+        right: 8%;
+        animation-duration: 11s;
+      }
+
+      /* STARS */
+      .star {
+        position: fixed;
+        background: white;
+        border-radius: 50%;
+        z-index: 2;
+        pointer-events: none;
+        animation: twinkle ease-in-out infinite;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.85;
+          transform: scale(1.6);
+        }
+      }
+
+      /* STAGE */
+      #stage {
+        position: relative;
+        z-index: 10;
+        width: 100vw;
+        height: 100vh;
+      }
+      .page {
+        display: none;
+        position: absolute;
+        inset: 0;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+      .page.on {
+        display: flex;
+      }
+
+      /* CARD */
+      .card {
+        background: var(--glass);
+        backdrop-filter: blur(28px) saturate(180%);
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+        border: 1.5px solid var(--border);
+        border-radius: 30px;
+        padding: 44px 48px;
+        max-width: 480px;
+        width: 100%;
+        text-align: center;
+        box-shadow:
+          0 2px 0 rgba(255, 255, 255, 0.9) inset,
+          0 24px 60px var(--shadow),
+          0 4px 12px rgba(10, 75, 110, 0.07);
+        animation: cardUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        position: relative;
+        overflow: hidden;
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 14px;
+        right: 14px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.9) 40%,
+          rgba(255, 255, 255, 0.9) 60%,
+          transparent
+        );
+      }
+      @keyframes cardUp {
+        from {
+          opacity: 0;
+          transform: translateY(36px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* TYPE */
+      .display {
+        font-family: "Gilda Display", serif;
+        font-size: 30px;
+        color: var(--sky-deep);
+        line-height: 1.25;
+        margin-bottom: 6px;
+        letter-spacing: 0.3px;
+      }
+      .sub {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+
+      /* BTN */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 32px;
+        background: linear-gradient(135deg, var(--sky-dk), var(--sky-deep));
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-family: "Jost", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        margin-top: 24px;
+        transition:
+          transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.25s;
+        box-shadow:
+          0 6px 24px rgba(10, 75, 110, 0.28),
+          0 1px 0 rgba(255, 255, 255, 0.2) inset;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.18),
+          transparent 60%
+        );
+        border-radius: inherit;
+      }
+      .btn:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 10px 32px rgba(10, 75, 110, 0.36);
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+
+      /* LOADING */
+      #loadText {
+        font-family: "Gilda Display", serif;
+        font-size: 20px;
+        font-style: italic;
+        color: var(--sky-deep);
+        min-height: 30px;
+        letter-spacing: 0.2px;
+      }
+      .caret {
+        display: inline-block;
+        width: 2px;
+        height: 20px;
+        background: var(--accent);
+        vertical-align: middle;
+        margin-left: 2px;
+        animation: cBlink 1s infinite;
+      }
+      @keyframes cBlink {
+        0%,
+        49% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+      .loadbar {
+        width: 220px;
+        height: 3px;
+        background: rgba(14, 165, 233, 0.15);
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 18px auto 0;
+      }
+      .loadfill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--sky-md), var(--accent));
+        border-radius: 4px;
+        transition: width 0.05s linear;
+      }
+
+      /* PIN */
+      .pin-ring {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin: 20px 0 22px;
+      }
+      .ring {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        border: 2px solid var(--sky-md);
+        background: transparent;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .ring.on {
+        background: var(--accent);
+        border-color: var(--accent);
+        transform: scale(1.25);
+        box-shadow: 0 0 12px rgba(14, 165, 233, 0.55);
+      }
+      .ring.err {
+        background: #f87171;
+        border-color: #f87171;
+      }
+      .pad {
+        display: grid;
+        grid-template-columns: repeat(3, 62px);
+        gap: 11px;
+        justify-content: center;
+      }
+      .key {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Gilda Display", serif;
+        font-size: 20px;
+        color: var(--sky-deep);
+        background: rgba(255, 255, 255, 0.78);
+        border: 1.5px solid rgba(255, 255, 255, 0.7);
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(20, 80, 120, 0.1);
+        transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        user-select: none;
+      }
+      .key:hover {
+        transform: scale(1.13);
+        background: white;
+        box-shadow: 0 6px 22px rgba(20, 80, 120, 0.18);
+      }
+      .key:active {
+        transform: scale(0.9);
+      }
+      #pinMsg {
+        font-size: 13px;
+        color: #f87171;
+        letter-spacing: 0.4px;
+        min-height: 18px;
+        margin-top: 14px;
+      }
+      .shake {
+        animation: shake 0.4s ease;
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(-9px);
+        }
+        40% {
+          transform: translateX(9px);
+        }
+        60% {
+          transform: translateX(-5px);
+        }
+        80% {
+          transform: translateX(5px);
+        }
+      }
+
+      /* GAME */
+      #gamePage .card {
+        max-width: 560px;
+      }
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(14, 165, 233, 0.1);
+        border: 1px solid rgba(14, 165, 233, 0.2);
+        border-radius: 50px;
+        padding: 5px 18px;
+        font-size: 14px;
+        color: var(--sky-dk);
+        font-weight: 500;
+        letter-spacing: 0.4px;
+        margin-bottom: 14px;
+      }
+      #arena {
+        width: 100%;
+        height: 50vh;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        overflow: hidden;
+        position: relative;
+      }
+      .h {
+        position: absolute;
+        font-size: 27px;
+        cursor: pointer;
+        user-select: none;
+        filter: drop-shadow(0 3px 6px rgba(14, 165, 233, 0.3));
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        0% {
+          top: -8%;
+          opacity: 0;
+        }
+        6% {
+          opacity: 1;
+        }
+        92% {
+          opacity: 1;
+        }
+        100% {
+          top: 108%;
+          opacity: 0;
+        }
+      }
+
+      /* WIN */
+      #winOverlay {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(10, 40, 60, 0.4);
+        backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .win-card {
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 32px;
+        padding: 50px 46px;
+        text-align: center;
+        max-width: 340px;
+        width: 88%;
+        box-shadow: 0 28px 80px rgba(20, 80, 120, 0.2);
+        animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.35) both;
+        position: relative;
+        overflow: hidden;
+      }
+      .win-card p[style] {
+        color: #3d85a8 !important;
+      }
+      .win-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--sky-md),
+          var(--accent),
+          var(--sky-md)
+        );
+      }
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: scale(0.5) rotate(-4deg);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .win-emoji {
+        font-size: 52px;
+        margin-bottom: 12px;
+        display: block;
+        animation: bounce 0.8s ease infinite alternate;
+      }
+      @keyframes bounce {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-8px);
+        }
+      }
+
+      /* LETTER */
+      #letter {
+        text-align: left;
+        font-family: "Gilda Display", serif;
+        font-size: 17px;
+        font-style: italic;
+        line-height: 2;
+        color: var(--sky-deep);
+        white-space: pre-line;
+        padding: 22px 26px;
+        background: rgba(255, 255, 255, 0.3);
+        border-left: 3px solid rgba(255, 255, 255, 0.7);
+        border-radius: 0 18px 18px 0;
+        margin-top: 4px;
+        max-height: 50vh;
+        overflow-y: auto;
+      }
+      #letter::-webkit-scrollbar {
+        width: 4px;
+      }
+      #letter::-webkit-scrollbar-thumb {
+        background: var(--sky-md);
+        border-radius: 4px;
+      }
+
+      /* MEMORY */
+      .photo-wrap {
+        position: relative;
+        display: inline-block;
+        margin-top: 4px;
+      }
+      .photo-wrap::before {
+        content: "";
+        position: absolute;
+        inset: -8px;
+        border-radius: 30px;
+        border: 2px solid rgba(125, 207, 245, 0.4);
+      }
+      .photo-wrap::after {
+        content: "";
+        position: absolute;
+        inset: -16px;
+        border-radius: 36px;
+        border: 1px solid rgba(125, 207, 245, 0.2);
+      }
+      .slide {
+        display: none;
+      }
+      .slide.show {
+        display: block;
+      }
+      .slide img {
+        width: 210px;
+        height: 290px;
+        object-fit: cover;
+        border-radius: 22px;
+        box-shadow:
+          0 16px 40px rgba(14, 165, 233, 0.25),
+          0 2px 8px rgba(0, 0, 0, 0.1);
+        border: 3px solid white;
+        animation: imgIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      @keyframes imgIn {
+        from {
+          opacity: 0;
+          transform: scale(0.93) translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .sdots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .sd {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--sky-md);
+        opacity: 0.38;
+        transition: all 0.3s;
+      }
+      .sd.a {
+        opacity: 1;
+        background: var(--accent);
+        transform: scale(1.5);
+      }
+
+      /* MUSIC */
+      #musicPage .card {
+        max-width: 420px;
+      }
+      .tracks {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        margin-top: 6px;
+      }
+      .track {
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 18px;
+        padding: 10px 12px;
+        box-shadow: 0 4px 16px rgba(20, 80, 120, 0.1);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .track:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 28px rgba(20, 80, 120, 0.15);
+      }
+      .track iframe {
+        border-radius: 12px;
+        display: block;
+      }
+
+      @media (max-width: 520px) {
+        .card {
+          padding: 30px 20px;
+        }
+        .display {
+          font-size: 24px;
+        }
+        .slide img {
+          width: 175px;
+          height: 240px;
+        }
+        .pad {
+          grid-template-columns: repeat(3, 56px);
+        }
+        .key {
+          width: 56px;
+          height: 56px;
+          font-size: 18px;
+        }
+        #arena {
+          height: 44vh;
+        }
+        #letter {
+          font-size: 15px;
+          padding: 16px 18px;
+          max-height: 42vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bg"></div>
+    <div class="blob ba"></div>
+    <div class="blob bb"></div>
+    <div class="blob bc"></div>
+    <div id="sparks"></div>
+
+    <div id="stage">
+      <!-- LOADING -->
+      <div class="page on" id="loadPage">
+        <div class="card">
+          <p id="loadText"><span class="caret"></span></p>
+          <div class="loadbar"><div class="loadfill" id="lf"></div></div>
+        </div>
+      </div>
+
+      <!-- PIN -->
+      <div class="page" id="pinPage">
+        <div class="card">
+          <p class="sub">Masukkan PIN Anda</p>
+          <p class="display">hihihi coba tebak passwordnya</p>
+          <div class="pin-ring" id="rings">
+            <div class="ring" id="r0"></div>
+            <div class="ring" id="r1"></div>
+            <div class="ring" id="r2"></div>
+            <div class="ring" id="r3"></div>
+            <div class="ring" id="r4"></div>
+            <div class="ring" id="r5"></div>
+          </div>
+          <div class="pad">
+            <div class="key">1</div>
+            <div class="key">2</div>
+            <div class="key">3</div>
+            <div class="key">4</div>
+            <div class="key">5</div>
+            <div class="key">6</div>
+            <div class="key">7</div>
+            <div class="key">8</div>
+            <div class="key">9</div>
+            <div></div>
+            <div class="key">0</div>
+            <div></div>
+          </div>
+          <p id="pinMsg"></p>
+        </div>
+      </div>
+
+      <!-- GAME -->
+      <div class="page" id="gamePage">
+        <div class="card">
+          <p class="sub">Mini Game</p>
+          <p class="display" style="margin-bottom: 12px">
+            Cepat! Tangkap hatinya!
+          </p>
+          <div class="score-pill">
+            Score &nbsp;<span id="score">0</span>&nbsp;/ 5 💗
+          </div>
+          <div id="arena"></div>
+        </div>
+      </div>
+
+      <!-- BIRTHDAY LETTER -->
+      <div class="page" id="bdPage">
+        <div class="card">
+          <p class="sub">💌 Surat Untuk Mu</p>
+          <p class="display">Happy Birthday,<br />My Love</p>
+          <div id="letter"></div>
+          <button class="btn" onclick="go('memPage')">Next &nbsp;→</button>
+        </div>
+      </div>
+
+      <!-- MEMORY -->
+      <div class="page" id="memPage">
+        <div class="card">
+          <p class="sub">📷 Us</p>
+          <p class="display" style="margin-bottom: 14px">Our Memories</p>
+          <div class="photo-wrap">
+            <div class="slide show" id="sl0">
+              <img
+                src="https://i.pinimg.com/736x/44/4b/fb/444bfb7e9210d89943c8eb0ab3c0e240.jpg"
+              />
+            </div>
+            <div class="slide" id="sl1">
+              <img
+                src="https://i.pinimg.com/736x/66/6e/9c/666e9c15dd389b3900540b01846580cb.jpg"
+              />
+            </div>
+            <div class="slide" id="sl2">
+              <img
+                src="https://i.pinimg.com/736x/4c/75/9e/4c759ef2e3d0f612cbc9648667d18548.jpg"
+              />
+            </div>
+            <div class="slide" id="sl3">
+              <img
+                src="https://i.pinimg.com/736x/c2/e4/2c/c2e42ca43133703564fffef891c92418.jpg"
+              />
+            </div>
+          </div>
+          <div class="sdots">
+            <div class="sd a" id="sd0"></div>
+            <div class="sd" id="sd1"></div>
+            <div class="sd" id="sd2"></div>
+            <div class="sd" id="sd3"></div>
+          </div>
+          <button class="btn" onclick="go('musicPage')">
+            Music For You &nbsp;→
+          </button>
+        </div>
+      </div>
+
+      <!-- MUSIC -->
+      <div class="page" id="musicPage">
+        <div class="card">
+          <p class="sub">🎶 Playlist</p>
+          <p class="display" style="margin-bottom: 14px">Songs For You</p>
+          <div class="tracks">
+            <div class="track">
+              <iframe
+                src="https://open.spotify.com/embed/track/2UgCs0i0rNHUH2jKE5NZHE"
+                width="100%"
+                height="80"
+                frameborder="0"
+                allow="
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  fullscreen;
+                  picture-in-picture;
+                "
+              ></iframe>
+            </div>
+            <div class="track">
+              <iframe
+                src="https://open.spotify.com/embed/track/5WOSNVChcadlsCRiqXE45K"
+                width="100%"
+                height="80"
+                frameborder="0"
+                allow="
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  fullscreen;
+                  picture-in-picture;
+                "
+              ></iframe>
+            </div>
+            <div class="track">
+              <iframe
+                src="https://open.spotify.com/embed/track/5JESuE80fvausWHjcT9QVh"
+                width="100%"
+                height="80"
+                frameborder="0"
+                allow="
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  fullscreen;
+                  picture-in-picture;
+                "
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WIN -->
+    <div id="winOverlay">
+      <div class="win-card">
+        <span class="win-emoji">🎉</span>
+        <p class="display" style="font-size: 26px; margin-bottom: 8px">
+          Kamu Menang! ❤️
+        </p>
+        <p style="font-size: 14px; color: #5b8fa8; line-height: 1.7">
+          Kamu berhasil menangkap hatiku lagi 🥺<br />Dan seperti biasa… kamu
+          selalu berhasil.
+        </p>
+        <button class="btn" onclick="openBd()">Buka hadiah mu &nbsp;🎁</button>
+      </div>
+    </div>
+
+    <script>
+      /* STARS */
+      (() => {
+        for (let i = 0; i < 70; i++) {
+          const s = document.createElement("div");
+          s.className = "star";
+          const z = Math.random() * 3 + 1;
+          s.style.cssText = `width:${z}px;height:${z}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;animation-duration:${2 + Math.random() * 4}s;animation-delay:-${Math.random() * 5}s;`;
+          document.getElementById("sparks").appendChild(s);
+        }
+      })();
+
+      /* PAGE */
+      function go(id) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("on"));
+        document.getElementById(id).classList.add("on");
+        if (id === "memPage") {
+          clearTimeout(sT);
+          si = 0;
+          showSlide();
+        }
+      }
+
+      /* LOADING */
+      const str = "Tunggu sebentar ya…";
+      let li = 0;
+      const ltEl = document.getElementById("loadText");
+      const lfEl = document.getElementById("lf");
+      (function t() {
+        if (li < str.length) {
+          ltEl.innerHTML = str.slice(0, ++li) + '<span class="caret"></span>';
+          lfEl.style.width = (li / str.length) * 100 + "%";
+          setTimeout(t, 100);
+        } else {
+          setTimeout(() => go("pinPage"), 900);
+        }
+      })();
+
+      /* PIN */
+      let pin = "";
+      document.querySelectorAll(".key").forEach((k) => {
+        k.addEventListener("click", () => {
+          if (pin.length >= 6) return;
+          pin += k.innerText;
+          for (let i = 0; i < 6; i++)
+            document
+              .getElementById("r" + i)
+              .classList.toggle("on", i < pin.length);
+          if (pin.length === 6) {
+            if (pin === "030925") {
+              setTimeout(startGame, 350);
+            } else {
+              for (let i = 0; i < 6; i++)
+                document.getElementById("r" + i).classList.add("err");
+              const m = document.getElementById("pinMsg");
+              m.innerText = "PIN salah 🥺  coba lagi";
+              document.getElementById("rings").classList.add("shake");
+              setTimeout(() => {
+                pin = "";
+                for (let i = 0; i < 6; i++) {
+                  const r = document.getElementById("r" + i);
+                  r.classList.remove("on", "err");
+                }
+                m.innerText = "";
+                document.getElementById("rings").classList.remove("shake");
+              }, 900);
+            }
+          }
+        });
+      });
+
+      /* GAME */
+      let score = 0,
+        gIv;
+      const EM = ["💙"];
+      function startGame() {
+        go("gamePage");
+        score = 0;
+        document.getElementById("score").innerText = 0;
+        clearInterval(gIv);
+        gIv = setInterval(spawnH, 620);
+      }
+      function spawnH() {
+        if (!document.getElementById("gamePage").classList.contains("on")) {
+          clearInterval(gIv);
+          return;
+        }
+        const arena = document.getElementById("arena");
+        const h = document.createElement("div");
+        h.className = "h";
+        h.innerText = EM[Math.floor(Math.random() * EM.length)];
+        h.style.left = 6 + Math.random() * 86 + "%";
+        const dur = 2.1 + Math.random() * 1.5;
+        h.style.animationDuration = dur + "s";
+        h.onclick = () => {
+          h.style.transition = "transform .15s,opacity .15s";
+          h.style.transform = "scale(1.7)";
+          h.style.opacity = "0";
+          score++;
+          document.getElementById("score").innerText = score;
+          if (score >= 5) {
+            clearInterval(gIv);
+            setTimeout(() => {
+              document.getElementById("winOverlay").style.display = "flex";
+            }, 350);
+          }
+          setTimeout(() => h.remove(), 200);
+        };
+        arena.appendChild(h);
+        setTimeout(() => h.remove(), dur * 1000 + 300);
+      }
+      function openBd() {
+        document.getElementById("winOverlay").style.display = "none";
+        go("bdPage");
+        typeLetter();
+      }
+
+      /* LETTER */
+      const ltxt = `happy birthday yaa sayangkuuww🎂💙💙
+
+hari ini hari dunia jadi lebih indah karena kamu lahir. hari dimana orang yang aku sayang banget lahir ke dunia ini❤️🤲. makasih yaa udah lahir, karena kalau kamu nggak lahir mungkin aku juga nggak bakal kenal kamu sekarang.  
+
+semoga di umur kamu yang sekarang kamu selalu dikasih kesehatan, selalu bahagia, dan semoga semua yang kamu pengenin bisa pelan-pelan tercapai. aku doain yang terbaik buat kamu selalu.  
+
+kamu hebat sayang bisa bertahan sampai saat ini, walaupun harus melewati banyak masalah yang datang, KAMU HEBATTT, jangan pernah bosen jadi orang baik yaaaa??? 🥰jangan pernah bosen jadi orang yang ramah oteiiiiiiiiiiiiii???💗 selalu jadi anak yang berbakti sama orang tua, apapun itu semoga selalu dipermudah rezekinya dilancarkan 🤲🏻🤲🏻 dan semoga apa yang kamu lakukan akan bermanfaat bagi orang banyak ya sayang
+
+maaf yaa sayang belum bisa ngucapain langsung dan maaf kalau selama ini aku belum bisa jadi pacar yang terbaik buat kamu🥺. kadang aku masih suka bikin kamu kesel, kadang juga masih banyak kurangnya buat kamu. tapi aku beneran selalu berusaha buat jadi lebih baik, buat kamu juga🥺❤️
+
+aku bangga banget sama kamu, karena sampai sekarang kamu masih bisa bertahan sejauh ini. mungkin nggak semua orang tau apa aja yang kamu lewatin, tapi kamu masih bisa kuat sampai sekarang. itu hebat banget menurut aku😘😘
+
+kalau suatu hari kamu capek, sedih, atau ngerasa dunia lagi jahat sama kamu, jangan lupa ya kamu nggak sendirian. allah sayang banget sama kamu, dan aku juga selalu ada buat kamu.💗💗
+
+jujur aku nggak pernah nyangka bisa kenal orang sebaik, seganteng, dan selucu kamu. makasih yaa udah hadir di hidup aku, makasih juga udah mau dengerin cerita aku, nemenin aku, dan jadi tempat aku pulang.  
+
+kadang mungkin aku nggak selalu bisa ngungkapin semuanya, tapi kamu harus tau aku bersyukur banget bisa kenal kamu. kamu itu berarti banget buat aku. semoga kamu juga bersyukur ya punya aku🥺
+
+sekali lagi happy birthday yaa sayangggkuuuwww💙💙💙 semoga kamu selalu dikelilingi hal-hal baik, selalu kuat jalanin semuanya, dan semoga kita masih bisa terus bareng buat waktu yang lama dan selamanya. doa bareng bareng ya sayang semoga kita bisa pulang ke rumah yang sama🥺🥺
+
+AKU SAYANG BANGET SAMA KAMU
+I LOVE YOU😘😘😘`;
+      let lj = 0;
+      function typeLetter() {
+        lj = 0;
+        const el = document.getElementById("letter");
+        el.innerHTML = "";
+        (function t() {
+          if (lj < ltxt.length) {
+            el.innerHTML += ltxt[lj++];
+            el.scrollTop = el.scrollHeight;
+            setTimeout(t, 30);
+          }
+        })();
+      }
+
+      /* SLIDES */
+      let si = 0,
+        sT;
+      function showSlide() {
+        for (let i = 0; i < 4; i++) {
+          document.getElementById("sl" + i).classList.toggle("show", i === si);
+          document.getElementById("sd" + i).classList.toggle("a", i === si);
+        }
+        si = (si + 1) % 4;
+        sT = setTimeout(showSlide, 2700);
+      }
+    </script>
+  </body>
+</html>
